@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekapitulasi Sisa Penyaluran · Kecamatan Grujugan</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .dashboard {
+      max-width: 1280px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 40px;
+      padding: 32px 28px 40px;
+      box-shadow: 0 25px 50px -10px rgba(0, 20, 40, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      border-bottom: 2px solid #eef2f7;
+      padding-bottom: 20px;
+    }
+
+    .header-left h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e33;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-left h1 i {
+      color: #2a7de1;
+      font-size: 2rem;
+    }
+
+    .kecamatan-badge {
+      background: #e6effa;
+      color: #1a5fb0;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 6px 18px;
+      border-radius: 60px;
+      display: inline-block;
+      margin-left: 6px;
+      letter-spacing: -0.01em;
+      border: 1px solid #c7ddf5;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .date-badge {
+      background: #eef2f7;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1f3a5f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-badge i {
+      color: #2a7de1;
+    }
+
+    /* deskripsi */
+    .subtitle {
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8faff;
+      padding: 12px 20px;
+      border-radius: 60px;
+      border: 1px solid #e0e9f5;
+    }
+
+    .subtitle p {
+      font-weight: 500;
+      color: #1f3a5f;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .subtitle p i {
+      color: #f5a623;
+    }
+
+    .subtitle .hint {
+      color: #3a5d7c;
+      font-size: 0.9rem;
+      background: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    /* grid tombol */
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 24px 0 32px;
+    }
+
+    .btn-desa {
+      background: white;
+      border: 1.5px solid #dce3ed;
+      border-radius: 60px;
+      padding: 14px 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1b3a5e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 20, 30, 0.02);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .btn-desa i {
+      color: #3b7acb;
+      font-size: 1rem;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-desa:hover {
+      background: #eaf1fd;
+      border-color: #2a7de1;
+      transform: scale(1.02);
+      box-shadow: 0 8px 16px -8px rgba(26, 95, 176, 0.2);
+    }
+
+    .btn-desa:active {
+      transform: scale(0.97);
+      background: #d6e5fc;
+    }
+
+    .btn-desa.active {
+      background: #1a5fb0;
+      border-color: #1a5fb0;
+      color: white;
+      box-shadow: 0 8px 18px -6px #1a5fb066;
+    }
+
+    .btn-desa.active i {
+      color: white;
+    }
+
+    /* preview spreadsheet */
+    .preview-wrapper {
+      background: #f9fcff;
+      border-radius: 28px;
+      border: 1px solid #e2ebf6;
+      padding: 6px 6px 6px 6px;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.01);
+    }
+
+    .preview-container {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #ffffff;
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    }
+
+    .preview-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .empty-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #6b85a0;
+      background: #f2f7fe;
+      border-radius: 20px;
+      font-weight: 500;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .empty-preview i {
+      font-size: 3.2rem;
+      color: #b7cde0;
+    }
+
+    .empty-preview span {
+      font-size: 1rem;
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 24px;
+      text-align: right;
+      font-size: 0.85rem;
+      color: #6d8aac;
+      border-top: 1px solid #e6edf6;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .footer-note i {
+      color: #2a7de1;
+      margin-right: 4px;
+    }
+
+    .footer-note .github-badge {
+      background: #eef3fa;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .dashboard { padding: 20px 16px; }
+      .header-left h1 { font-size: 1.6rem; }
+      .kecamatan-badge { font-size: 1rem; padding: 4px 14px; }
+      .button-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+      .btn-desa { font-size: 0.85rem; padding: 12px 6px; }
+    }
+
+    @media (max-width: 480px) {
+      .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .header-right { width: 100%; justify-content: flex-start; }
+      .subtitle { flex-direction: column; align-items: flex-start; gap: 8px; border-radius: 24px; }
+      .button-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard">
+  <!-- header -->
+  <div class="header">
+    <div class="header-left">
+      <h1>
+        <i class="fas fa-chart-pie"></i> Rekapitulasi Sisa Penyaluran
+        <span class="kecamatan-badge" id="kecamatanDisplay">Kecamatan Grujugan</span>
+      </h1>
+    </div>
+    <div class="header-right">
+      <div class="date-badge">
+        <i class="fas fa-calendar-day"></i> <span id="todayDate"></span>
+      </div>
+      <div style="font-size: 1.2rem; color: #2a7de1;"><i class="fas fa-people-arrows"></i></div>
+    </div>
+  </div>
+
+  <!-- subtitle -->
+  <div class="subtitle">
+    <p><i class="fas fa-circle-check" style="color: #1f8b4c;"></i> Klik salah satu desa untuk melihat data penerima yang belum mengambil bantuan</p>
+    <span class="hint"><i class="fas-regular fa-hand-pointer"></i> 11 desa · update harian</span>
+  </div>
+
+  <!-- 11 tombol desa -->
+  <div class="button-grid" id="desaButtonGrid">
+    <!-- tombol akan di generate oleh js -->
+  </div>
+
+  <!-- preview spreadsheet -->
+  <div class="preview-wrapper">
+    <div class="preview-container" id="previewContainer">
+      <div class="empty-preview" id="emptyPreview">
+        <i class="fas fa-table"></i>
+        <span>Pilih desa untuk menampilkan data</span>
+        <span style="font-size: 0.8rem; opacity: 0.7;">tabel sisa penyaluran hari ini</span>
+      </div>
+      <iframe id="spreadsheetIframe" src="" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span><i class="fas fa-sync-alt fa-fw"></i> data realtime dari Google Spreadsheet</span>
+    <span class="github-badge"><i class="fab fa-github"></i> tim dad · pantau lapangan</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ========== DATA DESA ==========
+    const desaList = [
+      { name: "Dadapan", url: "https://docs.google.com/spreadsheets/d/1GW1nfTQ0Z_Qs6nMbk0JDnhVGSiq_0QTV2Ldcp4mtOTY/edit?usp=drive_link" },
+      { name: "Dawuhan", url: "https://docs.google.com/spreadsheets/d/1HKwdkioFp9NxwC2atDRy-pHob-eNDvSstHglC-GeY1E/edit?usp=drive_link" },
+      { name: "Grujugan Kidul", url: "https://docs.google.com/spreadsheets/d/11JqBm4GI5M1rsiZIzlJ_FTzf12067A074JRZTzSYAXc/edit?usp=drive_link" },
+      { name: "Kabuaran", url: "https://docs.google.com/spreadsheets/d/15R5KPahPBE-8qo6FOITAfcTLvvJVyG6v5rdocjcIt5o/edit?usp=drive_link" },
+      { name: "Kejawan", url: "https://docs.google.com/spreadsheets/d/1dVcfZsFaQ3dTEzNx97_c4yKLm9XVIwwbT6KZLksK-lM/edit?usp=drive_link" },
+      { name: "Pekauman", url: "https://docs.google.com/spreadsheets/d/17dAAKz-KsWEKN73DlLDmiuVF4JDnO5xIYKgJYRuCPZM/edit?usp=drive_link" },
+      { name: "Sumberpandan", url: "https://docs.google.com/spreadsheets/d/1wp2HKsdFg_xQZff-UR252FLil-mPIzwZFrr4ifz8xUc/edit?usp=drive_link" },
+      { name: "Taman", url: "https://docs.google.com/spreadsheets/d/1kQ--611XukdcLoRUblQMvFrndRoHPjvqkz4A1Dg_Q9w/edit?usp=drive_link" },
+      { name: "Tegalmijin", url: "https://docs.google.com/spreadsheets/d/1szY6nfo0DDWnasbP2yqLYtNj343Al_w9dRBWWm3BaZk/edit?usp=drive_link" },
+      { name: "Wanisodo", url: "https://docs.google.com/spreadsheets/d/1dW23xPCrXSEBGt0WmjlA3cnoHu8yTGHHAJBWzjph0zM/edit?usp=drive_link" },
+      { name: "Wonosari", url: "https://docs.google.com/spreadsheets/d/1dyFTZ5dYN2psk5e7cFWgEX0_DgiNoNZhYofA18K9jv4/edit?usp=drive_link" }
+    ];
+
+    // ========== ELEMEN ==========
+    const grid = document.getElementById('desaButtonGrid');
+    const iframe = document.getElementById('spreadsheetIframe');
+    const emptyPreview = document.getElementById('emptyPreview');
+    const previewContainer = document.getElementById('previewContainer');
+    const kecamatanDisplay = document.getElementById('kecamatanDisplay');
+
+    // set tanggal hari ini
+    const dateSpan = document.getElementById('todayDate');
+    const now = new Date();
+    const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    dateSpan.textContent = now.toLocaleDateString('id-ID', options);
+
+    // ========== GENERATE TOMBOL ==========
+    function renderButtons() {
+      grid.innerHTML = '';
+      desaList.forEach((desa, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-desa';
+        btn.setAttribute('data-index', index);
+        btn.setAttribute('data-url', desa.url);
+        btn.setAttribute('data-name', desa.name);
+        // icon + nama
+        btn.innerHTML = `<i class="fas fa-utensils"></i> ${desa.name}`;
+        btn.addEventListener('click', function(e) {
+          const url = this.getAttribute('data-url');
+          const name = this.getAttribute('data-name');
+          loadSpreadsheet(url, name, this);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // ========== LOAD SPREADSHEET ==========
+    function loadSpreadsheet(url, name, activeButton) {
+      // aktifkan tombol
+      document.querySelectorAll('.btn-desa').forEach(btn => btn.classList.remove('active'));
+      if (activeButton) {
+        activeButton.classList.add('active');
+      } else {
+        // fallback: cari tombol berdasarkan nama
+        const btns = document.querySelectorAll('.btn-desa');
+        for (let b of btns) {
+          if (b.getAttribute('data-name') === name) {
+            b.classList.add('active');
+            break;
+          }
+        }
+      }
+
+      // update kecamatan di header (nama desa sebagai kecamatan yang sedang dilihat)
+      kecamatanDisplay.textContent = name;
+
+      // tampilkan iframe, sembunyikan empty state
+      emptyPreview.style.display = 'none';
+      iframe.style.display = 'block';
+      
+      // set src iframe dengan embed (agar tampil lebih bersih)
+      // kita ubah menjadi embed dengan parameter ?usp=embed & widget=true? 
+      // google sheets embed: https://docs.google.com/spreadsheets/d/ID/pub?output=html&widget=true
+      // TAPI supaya cepat dan reliable kita pakai publish? tapi lebih baik pakai embed asli
+      // Karena link yang diberikan adalah edit link, kita ubah ke embed.
+      let embedUrl = url.replace('/edit?usp=drive_link', '/preview?usp=drive_link&widget=true&chrome=false');
+      // beberapa link mungkin berbeda, tetapi pola: ganti edit?usp=drive_link menjadi preview?usp=drive_link
+      // fallback: jika tidak mengandung 'edit?usp=drive_link', coba format alternatif.
+      if (!embedUrl.includes('preview')) {
+        // coba format alternatif: ubah /d/.../edit?usp=drive_link -> /d/.../preview?usp=drive_link
+        embedUrl = url.replace(/\/edit\?.*$/, '/preview?usp=drive_link&widget=true&chrome=false');
+      }
+      // tambahkan parameter agar tampilan lebih clean
+      if (!embedUrl.includes('widget')) {
+        embedUrl += '&widget=true&chrome=false';
+      }
+      iframe.src = embedUrl;
+
+      // beri efek animasi ringan
+      previewContainer.style.transition = 'all 0.2s';
+    }
+
+    // ========== RESET / DEFAULT ==========
+    function resetToEmpty() {
+      // nonaktifkan semua tombol
+      document.querySelectorAll('.btn-desa').forEach(btn => btn.classList.remove('active'));
+      // tampilkan empty state
+      emptyPreview.style.display = 'flex';
+      iframe.style.display = 'none';
+      iframe.src = '';
+      // ubah kecamatan ke default "Kecamatan Grujugan"
+      kecamatanDisplay.textContent = 'Kecamatan Grujugan';
+    }
+
+    // ========== INIT ==========
+    function init() {
+      renderButtons();
+      // default kosong
+      resetToEmpty();
+
+      // (opsional) jika ingin langsung menampilkan desa pertama, uncomment baris berikut:
+      // const firstBtn = document.querySelector('.btn-desa');
+      // if (firstBtn) firstBtn.click();
+    }
+
+    init();
+
+    // ========== helper: klik tombol dari luar (jika diperlukan) ==========
+    window.loadDesa = function(desaName) {
+      const btn = document.querySelector(`.btn-desa[data-name="${desaName}"]`);
+      if (btn) btn.click();
+    };
+
+  })();
+</script>
+
+</body>
+</html>
